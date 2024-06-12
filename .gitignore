@@ -1,0 +1,11 @@
+.venv
+.vscode
+target/classes
+target/test-classes
+target/maven-status
+target/maven-archiver
+target/*.original
+*prefs
+.classpath
+.factorypath
+.project
