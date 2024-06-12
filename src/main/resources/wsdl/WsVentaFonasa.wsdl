@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="WsGenBonos">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Entrada" type="tns:GenBonos_IN" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GenBonos_IN">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Usuario" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Clave" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RutBeneficiario" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RutPrestador" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FechaEmision" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Sucursal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ListaPrestaciones" type="tns:ArrayOfPrestacion" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfPrestacion">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Prestacion" nillable="true" type="tns:Prestacion" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Prestacion">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Correlativo" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodPrestacion" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Cantidad" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="Recargo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RutPrestador" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="WsGenBonosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="WsGenBonosResult" type="tns:GenBonos_OUT" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GenBonos_OUT">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Estado" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="EstadoGlosa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Bonos" type="tns:ArrayOfBono" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfBono">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Bono" nillable="true" type="tns:Bono" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Bono">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Folio" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="FechaEmision" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Recargo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RutCotizante" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RutBeneficiario" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RutPrestador" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Nivel" type="s:short" />
+          <s:element minOccurs="1" maxOccurs="1" name="MtoTotal" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MtoBonificado" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MtoCopago" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MtoPrestamo" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrestacionesBono" type="tns:ArrayOfPrestacionBono" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfPrestacionBono">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="PrestacionBono" nillable="true" type="tns:PrestacionBono" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PrestacionBono">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="PrestacionCod" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrestacionGlosa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Recargo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MtoTotal" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MtoBonificado" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MtoCopago" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MtoPrestamo" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MtoSeguro" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="EstadoCod" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="WsAccionBonos">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Entrada" type="tns:AccionBonos_IN" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AccionBonos_IN">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Usuario" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Clave" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Sucursal" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Accion" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="ListaBonos" type="tns:ArrayOfDatoBono" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfDatoBono">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="DatoBono" nillable="true" type="tns:DatoBono" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DatoBono">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Folio" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="RutBeneficiario" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MtoCopago" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="WsAccionBonosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="WsAccionBonosResult" type="tns:AccionBonos_OUT" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AccionBonos_OUT">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Estado" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="EstadoGlosa" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ListaBonos" type="tns:ArrayOfResultadoBono" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfResultadoBono">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ResultadoBono" nillable="true" type="tns:ResultadoBono" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ResultadoBono">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Folio" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Estado" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="EstadoGlosa" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="WsConfPagoBonos">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Entrada" type="tns:ConfPagoBonos_IN" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ConfPagoBonos_IN">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Usuario" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Clave" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Sucursal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ListaBonos" type="tns:ArrayOfBono2Conf" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfBono2Conf">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Bono2Conf" nillable="true" type="tns:Bono2Conf" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Bono2Conf">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Folio" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="RutCajero" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmailBeneficiario" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="WsConfPagoBonosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="WsConfPagoBonosResult" type="tns:ConfPagoBonos_OUT" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ConfPagoBonos_OUT">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Estado" type="s:short" />
+          <s:element minOccurs="0" maxOccurs="1" name="EstadoGlosa" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="WsGenBonosSoapIn">
+    <wsdl:part name="parameters" element="tns:WsGenBonos" />
+  </wsdl:message>
+  <wsdl:message name="WsGenBonosSoapOut">
+    <wsdl:part name="parameters" element="tns:WsGenBonosResponse" />
+  </wsdl:message>
+  <wsdl:message name="WsAccionBonosSoapIn">
+    <wsdl:part name="parameters" element="tns:WsAccionBonos" />
+  </wsdl:message>
+  <wsdl:message name="WsAccionBonosSoapOut">
+    <wsdl:part name="parameters" element="tns:WsAccionBonosResponse" />
+  </wsdl:message>
+  <wsdl:message name="WsConfPagoBonosSoapIn">
+    <wsdl:part name="parameters" element="tns:WsConfPagoBonos" />
+  </wsdl:message>
+  <wsdl:message name="WsConfPagoBonosSoapOut">
+    <wsdl:part name="parameters" element="tns:WsConfPagoBonosResponse" />
+  </wsdl:message>
+  <wsdl:portType name="Service1Soap">
+    <wsdl:operation name="WsGenBonos">
+      <wsdl:input message="tns:WsGenBonosSoapIn" />
+      <wsdl:output message="tns:WsGenBonosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="WsAccionBonos">
+      <wsdl:input message="tns:WsAccionBonosSoapIn" />
+      <wsdl:output message="tns:WsAccionBonosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="WsConfPagoBonos">
+      <wsdl:input message="tns:WsConfPagoBonosSoapIn" />
+      <wsdl:output message="tns:WsConfPagoBonosSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="Service1Soap" type="tns:Service1Soap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="WsGenBonos">
+      <soap:operation soapAction="http://tempuri.org/WsGenBonos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WsAccionBonos">
+      <soap:operation soapAction="http://tempuri.org/WsAccionBonos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WsConfPagoBonos">
+      <soap:operation soapAction="http://tempuri.org/WsConfPagoBonos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="Service1Soap12" type="tns:Service1Soap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="WsGenBonos">
+      <soap12:operation soapAction="http://tempuri.org/WsGenBonos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WsAccionBonos">
+      <soap12:operation soapAction="http://tempuri.org/WsAccionBonos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WsConfPagoBonos">
+      <soap12:operation soapAction="http://tempuri.org/WsConfPagoBonos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Service1">
+    <wsdl:port name="Service1Soap" binding="tns:Service1Soap">
+      <soap:address location="http://10.90.12.46/WsVentaFonasa/WsVentaFonasa.asmx" />
+    </wsdl:port>
+    <wsdl:port name="Service1Soap12" binding="tns:Service1Soap12">
+      <soap12:address location="http://10.90.12.46/WsVentaFonasa/WsVentaFonasa.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<bindings version="2.1" xmlns="http://java.sun.com/xml/ns/jaxb">
+  <!--
+
+Este archivo ha sido generado por la arquitectura JavaTM para la implantación de la referencia de enlace (JAXB) XML v2.2.11 
+Visite <a href="http://java.sun.com/xml/jaxb">http://java.sun.com/xml/jaxb</a> 
+Todas las modificaciones realizadas en este archivo se perderán si se vuelve a compilar el esquema de origen. 
+Generado el: 2020.06.01 a las 10:22:48 PM CLT 
+
+  -->
+  <bindings scd="x-schema::tns" xmlns:tns="http://tempuri.org/">
+    <schemaBindings map="false">
+      <package name="cl.fonasa.sonda.wsdl"/>
+    </schemaBindings>
+    <bindings scd="tns:WsGenBonos">
+      <class ref="cl.fonasa.sonda.wsdl.WsGenBonos"/>
+    </bindings>
+    <bindings scd="~tns:GenBonos_IN">
+      <class ref="cl.fonasa.sonda.wsdl.GenBonosIN"/>
+    </bindings>
+    <bindings scd="tns:WsGenBonosResponse">
+      <class ref="cl.fonasa.sonda.wsdl.WsGenBonosResponse"/>
+    </bindings>
+    <bindings scd="~tns:GenBonos_OUT">
+      <class ref="cl.fonasa.sonda.wsdl.GenBonosOUT"/>
+    </bindings>
+    <bindings scd="tns:WsAccionBonos">
+      <class ref="cl.fonasa.sonda.wsdl.WsAccionBonos"/>
+    </bindings>
+    <bindings scd="~tns:AccionBonos_IN">
+      <class ref="cl.fonasa.sonda.wsdl.AccionBonosIN"/>
+    </bindings>
+    <bindings scd="tns:WsAccionBonosResponse">
+      <class ref="cl.fonasa.sonda.wsdl.WsAccionBonosResponse"/>
+    </bindings>
+    <bindings scd="~tns:AccionBonos_OUT">
+      <class ref="cl.fonasa.sonda.wsdl.AccionBonosOUT"/>
+    </bindings>
+    <bindings scd="tns:WsConfPagoBonos">
+      <class ref="cl.fonasa.sonda.wsdl.WsConfPagoBonos"/>
+    </bindings>
+    <bindings scd="~tns:ConfPagoBonos_IN">
+      <class ref="cl.fonasa.sonda.wsdl.ConfPagoBonosIN"/>
+    </bindings>
+    <bindings scd="tns:WsConfPagoBonosResponse">
+      <class ref="cl.fonasa.sonda.wsdl.WsConfPagoBonosResponse"/>
+    </bindings>
+    <bindings scd="~tns:ConfPagoBonos_OUT">
+      <class ref="cl.fonasa.sonda.wsdl.ConfPagoBonosOUT"/>
+    </bindings>
+    <bindings scd="~tns:ArrayOfPrestacion">
+      <class ref="cl.fonasa.sonda.wsdl.ArrayOfPrestacion"/>
+    </bindings>
+    <bindings scd="~tns:Prestacion">
+      <class ref="cl.fonasa.sonda.wsdl.Prestacion"/>
+    </bindings>
+    <bindings scd="~tns:ArrayOfBono">
+      <class ref="cl.fonasa.sonda.wsdl.ArrayOfBono"/>
+    </bindings>
+    <bindings scd="~tns:Bono">
+      <class ref="cl.fonasa.sonda.wsdl.Bono"/>
+    </bindings>
+    <bindings scd="~tns:ArrayOfPrestacionBono">
+      <class ref="cl.fonasa.sonda.wsdl.ArrayOfPrestacionBono"/>
+    </bindings>
+    <bindings scd="~tns:PrestacionBono">
+      <class ref="cl.fonasa.sonda.wsdl.PrestacionBono"/>
+    </bindings>
+    <bindings scd="~tns:ArrayOfDatoBono">
+      <class ref="cl.fonasa.sonda.wsdl.ArrayOfDatoBono"/>
+    </bindings>
+    <bindings scd="~tns:DatoBono">
+      <class ref="cl.fonasa.sonda.wsdl.DatoBono"/>
+    </bindings>
+    <bindings scd="~tns:ArrayOfResultadoBono">
+      <class ref="cl.fonasa.sonda.wsdl.ArrayOfResultadoBono"/>
+    </bindings>
+    <bindings scd="~tns:ResultadoBono">
+      <class ref="cl.fonasa.sonda.wsdl.ResultadoBono"/>
+    </bindings>
+    <bindings scd="~tns:ArrayOfBono2Conf">
+      <class ref="cl.fonasa.sonda.wsdl.ArrayOfBono2Conf"/>
+    </bindings>
+    <bindings scd="~tns:Bono2Conf">
+      <class ref="cl.fonasa.sonda.wsdl.Bono2Conf"/>
+    </bindings>
+  </bindings>
+</bindings>
+
