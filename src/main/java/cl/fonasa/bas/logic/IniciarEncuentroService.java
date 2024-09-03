@@ -12,7 +12,7 @@ import cl.fonasa.bas.excepciones.ProcesarRequerimientoExcepcion;
 import cl.fonasa.bas.excepciones.RegistroNoEncontradoException;
 import cl.fonasa.jpa.entities.EncuentroEntity;
 import cl.fonasa.jpa.repositories.EncuentroRepository;
-import cl.fonasa.xml.bean.WSCertifTrabResponse;
+import cl.fonasa.xml.bean.GetNombreSocial;
 
 /**
  * se debe utilizar IniciarEncuentroV2Service en su lugar
@@ -55,11 +55,11 @@ public class IniciarEncuentroService {
 		}
 
 		try {
-			WSCertifTrabResponse datosBeneficiario = beneficiarioService.validarBeneficiarioFonasa(request.getRunBeneficiario());
+			GetNombreSocial datosBeneficiario = beneficiarioService.validarBeneficiarioFonasa(request.getRunBeneficiario());
 			response.setIdEncuentroMedico(uuidString);
 			this.bitacoraService.crearRegistro(encuentro.getIdentificador(), 1, "Beneficiario Válido");
-			encuentro.setTitular(datosBeneficiario.getExtRutCotizante());
-			encuentro.setTramoIngreso(datosBeneficiario.getExtGrupoIng());
+			encuentro.setTitular(datosBeneficiario.getRutCotizante());
+			encuentro.setTramoIngreso(datosBeneficiario.getGrupoIngreso());
 		} catch (ProcesarRequerimientoExcepcion | RegistroNoEncontradoException e) {
 			this.bitacoraService.crearRegistro(encuentro.getIdentificador(), 1, e.getLocalizedMessage());
 			throw e;
