@@ -13,6 +13,7 @@ import cl.fonasa.jpa.entities.CopagoEntity;
 import cl.fonasa.jpa.entities.EncuentroEntity;
 import cl.fonasa.jpa.repositories.CopagoRepository;
 import cl.fonasa.jpa.repositories.EncuentroRepository;
+import cl.fonasa.xml.bean.GetNombreSocial;
 import cl.fonasa.xml.bean.RespuestaCopiaBono;
 import cl.fonasa.xml.bean.WSCertifTrabResponse;
 
@@ -46,8 +47,8 @@ public class EnviarCorreoService {
 
 			String nombre = "beneficiario";
 			String urlPdfBAS = "";
-			WSCertifTrabResponse beneficiario = beneficiarioService.buscarRegistroFull(runBeneficiario);
-			nombre = beneficiario.getExtNombres().split(" ")[0];
+			GetNombreSocial beneficiario = beneficiarioService.buscarRegistroFull(runBeneficiario);
+			nombre = beneficiario.getNombres().split(" ")[0];
 
 			RespuestaCopiaBono copia = (RespuestaCopiaBono) this.restTemplate.getForObject(
 					urlCopiaBono + encuentro.get().getFolioBono(), RespuestaCopiaBono.class, new Object[0]);
@@ -78,8 +79,8 @@ public class EnviarCorreoService {
 			String nombre = "beneficiario";
 			Optional<EncuentroEntity> encuentro = encuentroRepo.findById(idEncuentro);
 
-			WSCertifTrabResponse beneficiario = beneficiarioService.buscarRegistroFull(runBeneficiario);
-			nombre = beneficiario.getExtNombres().split(" ")[0];
+			GetNombreSocial beneficiario = beneficiarioService.buscarRegistroFull(runBeneficiario);
+			nombre = beneficiario.getNombres().split(" ")[0];
 
 			NotificarCorreoRequest notificar = new NotificarCorreoRequest();
 

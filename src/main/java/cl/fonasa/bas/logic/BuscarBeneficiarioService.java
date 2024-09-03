@@ -15,7 +15,8 @@ import cl.fonasa.bas.api.model.CertificadorRequest;
 import cl.fonasa.bas.api.model.ContactoResponse;
 import cl.fonasa.bas.excepciones.ProcesarRequerimientoExcepcion;
 import cl.fonasa.bas.excepciones.RegistroNoEncontradoException;
-import cl.fonasa.xml.bean.WSCertifTrabResponse;
+import cl.fonasa.xml.bean.GetNombreSocial;
+
 
 @Service
 public class BuscarBeneficiarioService {
@@ -35,8 +36,9 @@ public class BuscarBeneficiarioService {
 
 	public BuscarBeneficiarioResponse buscarRegistro(BuscarBeneficiarioRequest request)
 			throws RegistroNoEncontradoException {
-		WSCertifTrabResponse beneficiario = (WSCertifTrabResponse) this.restTemplate.getForObject(
-				urlCertificacionBeneficiario + request.getRunBeneficiario(), WSCertifTrabResponse.class, new Object[0]);
+		GetNombreSocial beneficiario = (GetNombreSocial) this.restTemplate.getForObject(
+				urlCertificacionBeneficiario + request.getRunBeneficiario(), GetNombreSocial.class, new Object[0]);
+		log.info("BENFICIARIO ENCONTRADO::::	");
 		log.info(beneficiario.toString());
 
 		BuscarBeneficiarioResponse respuesta = new BuscarBeneficiarioResponse();
@@ -45,15 +47,15 @@ public class BuscarBeneficiarioService {
 			ContactoResponse datosContacto = buscarContacto(request.getRunBeneficiario());
 			
 			BeneficiarioEncontrado data = new BeneficiarioEncontrado();
-			data.setNombres(beneficiario.getExtNombres());
-			data.setApellidos(beneficiario.getExtApellidoPat() + " " + beneficiario.getExtApellidoMat());
-			data.setTramo(beneficiario.getExtGrupoIng());
+			data.setNombres(beneficiario.getNombres());
+			data.setApellidos(beneficiario.getApellidoPaterno() + " " + beneficiario.getApellidoMaterno());
+			data.setTramo(beneficiario.getGrupoIngreso());
 			data.setRun(request.getRunBeneficiario());
 			data.setEmail(datosContacto.getEmail());
 			data.setTelefono(datosContacto.getTelefono());
 			respuesta.setBeneficiario(data);
 			this.bitacoraService.crearRegistro(request.getIdEncuentroMedico(), 2,
-					"tramo:" + beneficiario.getExtGrupoIng());
+					"tramo:" + beneficiario.getGrupoIngreso());
 		} else {
 			this.bitacoraService.crearRegistro(request.getIdEncuentroMedico(), 2,
 					"Persona NO Encontrada:" + request.getRunBeneficiario());
@@ -63,17 +65,17 @@ public class BuscarBeneficiarioService {
 		return respuesta;
 	}
 
-	public WSCertifTrabResponse validarBeneficiarioFonasa(String runBeneficiario)
+	public GetNombreSocial validarBeneficiarioFonasa(String runBeneficiario)
 			throws ProcesarRequerimientoExcepcion, RegistroNoEncontradoException {
 		
-		WSCertifTrabResponse beneficiario = new WSCertifTrabResponse();
+				GetNombreSocial beneficiario = new GetNombreSocial();
 
-		beneficiario = (WSCertifTrabResponse) this.restTemplate.getForObject(
-				urlCertificacionBeneficiario + runBeneficiario, WSCertifTrabResponse.class, new Object[0]);
+		beneficiario = (GetNombreSocial) this.restTemplate.getForObject(
+				urlCertificacionBeneficiario + runBeneficiario, GetNombreSocial.class, new Object[0]);
 
 		if (CODIGO_EXITO.equals(beneficiario.getEstado())) {
 
-			switch (beneficiario.getExtGrupoIng().toUpperCase()) {
+			switch (beneficiario.getGrupoIngreso().toUpperCase()) {
 
 			case "A":
 				throw new ProcesarRequerimientoExcepcion("Tramo A :" + runBeneficiario);
@@ -90,7 +92,7 @@ public class BuscarBeneficiarioService {
 			default:
 				// break;
 				throw new ProcesarRequerimientoExcepcion(
-						"Persona no esta afiliada a Fonasa :" + runBeneficiario + ", " + beneficiario.getExtGrupoIng());
+						"Persona no esta afiliada a Fonasa :" + runBeneficiario + ", " + beneficiario.getGrupoIngreso());
 			}
 
 		} else {
@@ -104,8 +106,8 @@ public class BuscarBeneficiarioService {
 	public BuscarBeneficiarioFullResponse buscarRegistroFull(BuscarBeneficiarioRequest request)
 			throws RegistroNoEncontradoException {
 
-		WSCertifTrabResponse beneficiario = (WSCertifTrabResponse) this.restTemplate.getForObject(
-				urlCertificacionBeneficiario + request.getRunBeneficiario(), WSCertifTrabResponse.class, new Object[0]);
+				GetNombreSocial beneficiario = (GetNombreSocial) this.restTemplate.getForObject(
+				urlCertificacionBeneficiario + request.getRunBeneficiario(), GetNombreSocial.class, new Object[0]);
 		log.info(beneficiario.toString());
 
 		BuscarBeneficiarioFullResponse respuesta = new BuscarBeneficiarioFullResponse();
@@ -121,10 +123,10 @@ public class BuscarBeneficiarioService {
 		return respuesta;
 	}
 
-	public WSCertifTrabResponse buscarRegistroFull(String rutBeneficiario) throws RegistroNoEncontradoException {
+	public GetNombreSocial buscarRegistroFull(String rutBeneficiario) throws RegistroNoEncontradoException {
 
-		WSCertifTrabResponse beneficiario = (WSCertifTrabResponse) this.restTemplate.getForObject(
-				urlCertificacionBeneficiario + rutBeneficiario, WSCertifTrabResponse.class, new Object[0]);
+		GetNombreSocial beneficiario = (GetNombreSocial) this.restTemplate.getForObject(
+				urlCertificacionBeneficiario + rutBeneficiario, GetNombreSocial.class, new Object[0]);
 
 		return beneficiario;
 	}

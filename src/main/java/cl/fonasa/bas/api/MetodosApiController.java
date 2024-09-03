@@ -106,11 +106,13 @@ public class MetodosApiController {
 			response = this.buscarBeneficiarioService.buscarRegistro(request);
 			return ResponseEntity.status(HttpStatus.OK).body(response);
 		} catch (RegistroNoEncontradoException e) {
+			e.printStackTrace();
 			SuperResponse respuestaErronea = new SuperResponse();
 			respuestaErronea.setEstadoGlosa(e.getLocalizedMessage());
 			respuestaErronea.setEstadoCodigo(HttpStatus.NO_CONTENT.value());
 			return ResponseEntity.status(HttpStatus.OK).body(response);
 		} catch (RUNInvalidoException e) {
+			e.printStackTrace();
 			SuperResponse respuestaErronea = new SuperResponse();
 			respuestaErronea.setEstadoGlosa(e.getLocalizedMessage());
 			respuestaErronea.setEstadoCodigo(HttpStatus.CONFLICT.value());

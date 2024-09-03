@@ -3,6 +3,7 @@ package cl.fonasa.xml.bean;
 import javax.xml.bind.annotation.XmlRootElement;
 
 @XmlRootElement(name = "WSCertifTrabResponse", namespace = "http://legados.sci.fon.cl/")
+@Deprecated
 public class WSCertifTrabResponse {
 	private String estado;
 	private String gloEstado;

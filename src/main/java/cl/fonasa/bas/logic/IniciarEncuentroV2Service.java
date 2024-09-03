@@ -15,7 +15,7 @@ import cl.fonasa.bas.excepciones.RegistroNoEncontradoException;
 import cl.fonasa.bas.security.IAuthenticationFacade;
 import cl.fonasa.jpa.entities.EncuentroEntity;
 import cl.fonasa.jpa.repositories.EncuentroRepository;
-import cl.fonasa.xml.bean.WSCertifTrabResponse;
+import cl.fonasa.xml.bean.GetNombreSocial;
 
 /**
  * @author Pedro Carrasco
@@ -87,12 +87,12 @@ public class IniciarEncuentroV2Service {
 		}
 
 		try {
-			WSCertifTrabResponse datosBeneficiario = beneficiarioService
+			GetNombreSocial datosBeneficiario = beneficiarioService
 					.validarBeneficiarioFonasa(request.getRunBeneficiario());
 			response.setIdEncuentroMedico(uuidString);
 			this.bitacoraService.crearRegistro(encuentro.getIdentificador(), 1, "Beneficiario Válido");
-			encuentro.setTitular(datosBeneficiario.getExtRutCotizante());
-			encuentro.setTramoIngreso(datosBeneficiario.getExtGrupoIng());
+			encuentro.setTitular(datosBeneficiario.getRutCotizante());
+			encuentro.setTramoIngreso(datosBeneficiario.getGrupoIngreso());
 			this.encuentroRepository.save(encuentro);
 		} catch (ProcesarRequerimientoExcepcion | RegistroNoEncontradoException e) {
 			encuentro.setEstado("NO_ADMITIDO");
