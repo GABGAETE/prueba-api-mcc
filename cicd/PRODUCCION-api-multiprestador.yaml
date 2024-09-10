@@ -1,0 +1,156 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: api-multiprestador
+
+Parameters:
+  # Cluster Inicio Definicio de parametros
+  ClusterArn:
+    Type: String
+    Default: arn:aws:ecs:us-east-1:992382804587:cluster/api-multiprestador
+    Description: Cluster Existente
+
+  #  Inicio Definicio de parametros
+  EcsTaskExecutionRole:
+    Type: String
+    Default: arn:aws:iam::992382804587:role/ecsTaskExecutionRole
+    Description: nombre del ROL IAM que otorga a los contenedores en la tarea permiso para llamar a las API de AWS en su nombre.
+
+  TagComponente:
+    Type: String
+    Default: api-multiprestador
+    Description: Target Group Existente
+
+  EcrComponente:
+    Type: String
+    Default: 992382804587.dkr.ecr.us-east-1.amazonaws.com/api-multiprestador
+    Description: Nombre de la imagen del contenedor que se desplegará en el servicio ECS
+  #  Fin Definicio de parametros
+
+  ARNBalanceador:
+    Type: String
+    Default: arn:aws:elasticloadbalancing:us-east-1:992382804587:loadbalancer/net/alb-network-internal-prd/24303cbeb92655b2
+    Description: Nombre del balanceador de carga que se encargará de enrutar el tráfico
+
+  TaskCpu:
+    Type: String
+    Default: 512
+    Description: CPU units to allocate to the task (e.g., 256 or 0.25 vCPU)
+
+  TaskMemory:
+    Type: String
+    Default: 1024
+    Description: Memory in MiB to allocate to the task (e.g., 512 MiB)
+
+  ALBSecurityGroupId:
+    Type: String
+    Default: sg-0fe807db7081a1abd
+    Description: Security Group ID for ALB already created
+
+  ContenedoresSecurityGroup:
+    Type: String
+    Default: sg-0277b1d0ddfada3ad
+    Description: Security Group ID for ALB
+
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: VPC Donde estara desplegado el servicio
+    Default: vpc-0fca7362f075ec102
+
+  SubnetPrivate1:
+    Type: AWS::EC2::Subnet::Id
+    Description: Subnet privada 1
+    Default: subnet-0809fdea96044887c
+
+  SubnetPrivate2:
+    Type: AWS::EC2::Subnet::Id
+    Description: Subnet privada 2
+    Default: subnet-03392941d8eab9105
+
+Resources:
+  ECSTaskComponente:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Ref TagComponente
+      NetworkMode: awsvpc
+      RequiresCompatibilities:
+        - FARGATE
+      Cpu: !Ref TaskCpu
+      Memory: !Ref TaskMemory
+      ExecutionRoleArn: !Ref EcsTaskExecutionRole
+      ContainerDefinitions:
+        - Name: !Ref TagComponente
+          Image: !Ref EcrComponente
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref LogGroupComponente
+              awslogs-region: us-east-1
+              awslogs-stream-prefix: ecs
+          PortMappings:
+            - ContainerPort: 8080
+              
+  LogGroupComponente:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /ecs/api-multiprestador
+      RetentionInDays: 7
+
+  ServiceComponente:
+    Type: AWS::ECS::Service
+    Properties:
+      ServiceName: !Ref TagComponente
+      Cluster: !Ref ClusterArn
+      TaskDefinition: !Ref ECSTaskComponente
+      LaunchType: FARGATE
+      SchedulingStrategy: REPLICA
+      DesiredCount: 2
+      LoadBalancers:
+        - ContainerName: !Ref TagComponente
+          ContainerPort: 8080
+          LoadBalancerName: !Ref AWS::NoValue
+          TargetGroupArn: !Ref TargetGroupComponente
+      HealthCheckGracePeriodSeconds: 10
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: DISABLED
+          SecurityGroups:
+            - !Ref ContenedoresSecurityGroup
+          Subnets:
+            - !Ref SubnetPrivate1
+            - !Ref SubnetPrivate2
+
+      PlatformVersion: LATEST
+      DeploymentController:
+        Type: ECS
+      ServiceConnectConfiguration:
+        Enabled: false
+      Tags: []
+      EnableECSManagedTags: true
+    DependsOn:
+      - ListenerComponente
+      - ECSTaskComponente
+
+  TargetGroupComponente:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Name: !Ref TagComponente
+      Port: 8080
+      Protocol: TCP
+      TargetType: ip
+      HealthCheckProtocol: TCP
+      VpcId: !Ref VpcId
+
+  ListenerComponente:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      DefaultActions:
+        - Type: forward
+          TargetGroupArn: !Ref TargetGroupComponente
+      LoadBalancerArn: !Ref ARNBalanceador
+      Port: 30030
+      Protocol: TCP
+
+Outputs:
+  TaskFamilyComponenteOutput:
+    Description: Family name of the created ECS Task Definition
+    Value: !Ref ECSTaskComponente
+# FIN
