@@ -32,6 +32,6 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
 	@Override
 	public void configure(WebSecurity web) throws Exception {
-		web.ignoring().antMatchers("/public/**", "/error", "/health-check", "/actuator/**", "/api-docs", ConstantesAuth.API_TOKEN);
+		web.ignoring().antMatchers("/public/**", "/error", "/health-check", "/actuator/**", "/api-docs", ConstantesAuth.API_TOKEN, "/recurso/credencial/**");
 	}
 }
