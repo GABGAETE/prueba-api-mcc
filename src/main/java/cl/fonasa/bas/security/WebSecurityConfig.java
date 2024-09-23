@@ -9,6 +9,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import cl.fonasa.bas.auth.ConstantesAuth;
 import cl.fonasa.bas.util.Constantes;
 
 @EnableWebSecurity
@@ -31,6 +32,6 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
 	@Override
 	public void configure(WebSecurity web) throws Exception {
-		web.ignoring().antMatchers("/public/**", "/error", "/health-check", "/actuator/**", "/api-docs");
+		web.ignoring().antMatchers("/public/**", "/error", "/health-check", "/actuator/**", "/api-docs", ConstantesAuth.API_TOKEN);
 	}
 }
