@@ -5,7 +5,6 @@ target/test-classes
 target/maven-status
 target/maven-archiver
 target/*.original
-target
 *prefs
 .classpath
 .factorypath
