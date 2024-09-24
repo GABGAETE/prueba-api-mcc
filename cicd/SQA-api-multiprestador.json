@@ -16,9 +16,7 @@
           "essential": true,
           "entryPoint": [],
           "command": [],
-          "environment": [
-            
-          ],
+          "environment": [],
           "environmentFiles": [],
           "mountPoints": [],
           "volumesFrom": [],
