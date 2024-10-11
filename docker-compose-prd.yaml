@@ -1,0 +1,15 @@
+# Docker compose file for production environment
+# Creado por: Pedro Carrasco
+
+# Contenedor el puerto interno 8080 y lo mapea al puerto 13010
+
+version: '3'
+services:
+  multiprestador:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - SPRING_PROFILES_ACTIVE=PRD
+    ports:
+      - "13010:8080"

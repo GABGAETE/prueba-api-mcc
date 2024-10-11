@@ -20,7 +20,6 @@ import cl.fonasa.xml.bean.GetNombreSocial;
 
 @Service
 public class BuscarBeneficiarioService {
-	private static final String CODIGO_EXITO = "0";
 
 	@Value("${url.cert.beneficiario}")
 	private String urlCertificacionBeneficiario;
@@ -36,14 +35,13 @@ public class BuscarBeneficiarioService {
 
 	public BuscarBeneficiarioResponse buscarRegistro(BuscarBeneficiarioRequest request)
 			throws RegistroNoEncontradoException {
-		GetNombreSocial beneficiario = (GetNombreSocial) this.restTemplate.getForObject(
-				urlCertificacionBeneficiario + request.getRunBeneficiario(), GetNombreSocial.class, new Object[0]);
+		GetNombreSocial beneficiario = invokeMetodNombreSocial(request.getRunBeneficiario());
 		log.info("BENFICIARIO ENCONTRADO::::	");
 		log.info(beneficiario.toString());
 
 		BuscarBeneficiarioResponse respuesta = new BuscarBeneficiarioResponse();
-
-		if (CODIGO_EXITO.equals(beneficiario.getEstado())) {
+				System.out.println("beneficiario.getEstado():"+beneficiario.getEstado());
+		if (beneficiario.getEstado()==0) {
 			ContactoResponse datosContacto = buscarContacto(request.getRunBeneficiario());
 			
 			BeneficiarioEncontrado data = new BeneficiarioEncontrado();
@@ -68,12 +66,12 @@ public class BuscarBeneficiarioService {
 	public GetNombreSocial validarBeneficiarioFonasa(String runBeneficiario)
 			throws ProcesarRequerimientoExcepcion, RegistroNoEncontradoException {
 		
-				GetNombreSocial beneficiario = new GetNombreSocial();
+	
+		GetNombreSocial beneficiario = invokeMetodNombreSocial(runBeneficiario);
 
-		beneficiario = (GetNombreSocial) this.restTemplate.getForObject(
-				urlCertificacionBeneficiario + runBeneficiario, GetNombreSocial.class, new Object[0]);
+		
 
-		if (CODIGO_EXITO.equals(beneficiario.getEstado())) {
+		if (beneficiario.getEstado()==0) {
 
 			switch (beneficiario.getGrupoIngreso().toUpperCase()) {
 
@@ -106,13 +104,12 @@ public class BuscarBeneficiarioService {
 	public BuscarBeneficiarioFullResponse buscarRegistroFull(BuscarBeneficiarioRequest request)
 			throws RegistroNoEncontradoException {
 
-				GetNombreSocial beneficiario = (GetNombreSocial) this.restTemplate.getForObject(
-				urlCertificacionBeneficiario + request.getRunBeneficiario(), GetNombreSocial.class, new Object[0]);
-		log.info(beneficiario.toString());
+		GetNombreSocial beneficiario = invokeMetodNombreSocial(request.getRunBeneficiario());
+		
 
 		BuscarBeneficiarioFullResponse respuesta = new BuscarBeneficiarioFullResponse();
 
-		if (CODIGO_EXITO.equals(beneficiario.getEstado())) {
+		if (beneficiario.getEstado()==0) {
 			respuesta.setPersona(beneficiario);
 		} else {
 			throw new RegistroNoEncontradoException("Persona NO Encontrada:" + request.getRunBeneficiario());
@@ -125,13 +122,14 @@ public class BuscarBeneficiarioService {
 
 	public GetNombreSocial buscarRegistroFull(String rutBeneficiario) throws RegistroNoEncontradoException {
 
-		GetNombreSocial beneficiario = (GetNombreSocial) this.restTemplate.getForObject(
-				urlCertificacionBeneficiario + rutBeneficiario, GetNombreSocial.class, new Object[0]);
+		GetNombreSocial beneficiario = invokeMetodNombreSocial(rutBeneficiario);
 
 		return beneficiario;
 	}
 	
 	public ContactoResponse buscarContacto(String rutBeneficiario) throws RegistroNoEncontradoException {
+
+		System.out.println("buscarContacto: " + rutBeneficiario);
 
 		try {
 			CertificadorRequest certificadorRequest = new CertificadorRequest();
@@ -147,12 +145,23 @@ public class BuscarBeneficiarioService {
 			log.info(datosContacto.toString());
 			return datosContacto;
 		} catch (Exception e) {
+			System.out.println("Error al buscar contacto: "+rutBeneficiario);
 
 			this.bitacoraService.crearRegistro(rutBeneficiario, 2, "buscarContacto:" + urlDatosContacto);
 
 			e.printStackTrace();
 		}
 		return new ContactoResponse();
+	}
+
+	public GetNombreSocial invokeMetodNombreSocial(String rutBeneficiario) {
+		GetNombreSocial beneficiario = (GetNombreSocial) this.restTemplate.getForObject(
+				urlCertificacionBeneficiario + rutBeneficiario, GetNombreSocial.class, new Object[0]);
+		System.out.println("#############\n##############");
+		System.out.println("invokeMetodNombreSocial:" + urlCertificacionBeneficiario + rutBeneficiario);
+		System.err.println("beneficiario:" + beneficiario);
+		System.out.println("#############\n##############");
+		return beneficiario;
 	}
 	
 }

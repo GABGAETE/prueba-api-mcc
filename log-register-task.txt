@@ -1,6 +1,6 @@
 {
     "taskDefinition": {
-        "taskDefinitionArn": "arn:aws:ecs:us-east-1:891377390934:task-definition/api-multiprestador:13",
+        "taskDefinitionArn": "arn:aws:ecs:us-east-1:891377390934:task-definition/api-multiprestador:14",
         "containerDefinitions": [
             {
                 "name": "api-multiprestador",
@@ -32,7 +32,7 @@
         "family": "api-multiprestador",
         "executionRoleArn": "arn:aws:iam::891377390934:role/ecsTaskExecutionRole",
         "networkMode": "awsvpc",
-        "revision": 13,
+        "revision": 14,
         "volumes": [],
         "status": "ACTIVE",
         "requiresAttributes": [
@@ -68,7 +68,7 @@
         ],
         "cpu": "1024",
         "memory": "2048",
-        "registeredAt": "2024-08-30T17:01:47.643000-04:00",
+        "registeredAt": "2024-09-09T16:59:10.771000-03:00",
         "registeredBy": "arn:aws:sts::891377390934:assumed-role/AWSReservedSSO_AWSAdministratorAccess_35f228376a1bbef6/pacarrasco@fonasa.cl"
     }
 }
