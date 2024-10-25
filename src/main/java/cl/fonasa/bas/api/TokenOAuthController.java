@@ -183,6 +183,8 @@ public class TokenOAuthController {
 		return ConstantesAuth.BEARER + " " + token;
 	}
 
+
+
 	private List<GrantedAuthority> buscarRolesUsuario(String scope) {
 		return AuthorityUtils.commaSeparatedStringToAuthorityList(scope.replace(" ", ","));
 	}
@@ -191,6 +193,47 @@ public class TokenOAuthController {
 		UUID uuid = UUID.randomUUID();
 		String rnd = uuid.toString().substring(0, 6);
 		return username.replace("-", "") + "-" + rnd + "-" + clientId;
+	}
+
+
+	@PostMapping("/portal-beneficiario-jwt")
+	public ResponseEntity<?> getJWTPortalBeneficiario(@RequestParam("rut") String rut) {
+		RespuestaError respuesta = new RespuestaError();
+		try {
+			String token = armarTokenPortalBeneficiario(rut);
+			TokenOauth2DTO tokenData = new TokenOauth2DTO();
+			tokenData.setAccess_token(token);
+			tokenData.setExpires_in(VEINTE_MINUTOS);
+			return new ResponseEntity<>(tokenData, HttpStatus.OK);
+		} catch (AuthenticationCredentialsNotFoundException e) {
+			respuesta.setError(e.getMessage());
+			respuesta.setError_description(ERROR_AUTENTICACION);
+		} catch (Exception e) {
+			e.printStackTrace();
+			respuesta.setError(INVALID_GRANT);
+			respuesta.setError_description(ERROR_GENERAL);
+		}
+		return ResponseEntity.status(HttpStatus.FORBIDDEN).body(respuesta);
+	}
+
+	public String armarTokenPortalBeneficiario(String rutPersona) {
+		// Variables de entorno
+		String CREDENCIAL_JWT_KEY="FONASA";
+		String CREDENCIAL_JWT_SECRET="6c92c926-59f2-479b-8759-b8ee4bdcae4d";
+		// String ALGORITMO="HS512";
+		Date fechaExpiracionToken = new Date(System.currentTimeMillis() + VEINTE_MINUTOS);
+		String JTI = "Proxy-Sec-Beneficiario";
+		String[] authorities = {"ROLE_USER"};
+		String token = Jwts.builder()
+				// .setIssuer(rutPersona)
+				.setSubject(rutPersona)
+				.setIssuedAt(new Date(System.currentTimeMillis()))
+				.setExpiration(fechaExpiracionToken)
+				.setId(JTI)
+				.claim("authorities", authorities)
+				.signWith(SignatureAlgorithm.HS512, CREDENCIAL_JWT_SECRET.getBytes()).compact();
+
+		return ConstantesAuth.BEARER + " " + token;
 	}
 
 }
