@@ -16,7 +16,9 @@
           "essential": true,
           "entryPoint": [],
           "command": [],
-          "environment": [],
+          "environment": [
+            "SPRING_PROFILES_ACTIVE=PRDAWS"
+          ],
           "environmentFiles": [],
           "mountPoints": [],
           "volumesFrom": [],
