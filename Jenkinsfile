@@ -23,8 +23,9 @@ pipeline {
             steps {
                 withCredentials([string(credentialsId: 'SonarQube', variable: 'SONARQUBE_TOKEN')]) {
                     script {
-                        withSonarQubeEnv('SonarQube') { // Configuración de SonarQube en Jenkins
-                            def scannerHome = tool 'sonar-scanner' // Nombre de la instalación configurada en Jenkins
+                        withSonarQubeEnv('SonarQube') { 
+                            def scannerHome = tool 'sonar-scanner' 
+                            sh 'mvn clean compile'
                             sh """
                             ${scannerHome}/bin/sonar-scanner \
                                 -Dsonar.projectKey=${PROJECT_KEY} \
