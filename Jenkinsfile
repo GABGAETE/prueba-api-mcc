@@ -13,29 +13,33 @@ pipeline {
         REPOSITORIO_ECR = '992382804587.dkr.ecr.us-east-1.amazonaws.com/api-multiprestador:latest'
         TASK_REVISION = '' // Aquí inicializamos la variable
         DOCKER_LOGIN = '' // Aquí inicializamos la variable
-        SONARQUBE_URL = 'http://sonarq.fonasa.cl:9000/' // Reemplaza con la URL de tu instancia de SonarQube
-        SONARQUBE_TOKEN = credentials('sonar-token') // Token seguro almacenado en Jenkins
-        PROJECT_KEY = 'api-multiprestador' // Clave del proyecto en SonarQube
+        SONARQUBE_URL = 'http://10.90.41.28:9000/' // URL de SonarQube
+        PROJECT_KEY = 'api-multiprestador' // Clave del proyecto
     }
 
     stages {
 
          stage('SonarQube Analysis') {
             steps {
-                script {
-                    withSonarQubeEnv('SonarQube') { // Reemplaza 'SonarQube' con el nombre configurado en Jenkins
-                        sh """
-                        sonar-scanner \
-                            -Dsonar.projectKey=${PROJECT_KEY} \
-                            -Dsonar.sources=. \
-                            -Dsonar.host.url=${SONARQUBE_URL} \
-                            -Dsonar.login=${SONARQUBE_TOKEN}
-                        """
+                withCredentials([string(credentialsId: 'SonarQube', variable: 'SONARQUBE_TOKEN')]) {
+                    script {
+                        withSonarQubeEnv('SonarQube') { // Configuración de SonarQube en Jenkins
+                            def scannerHome = tool 'sonar-scanner' // Nombre de la instalación configurada en Jenkins
+                            sh """
+                            ${scannerHome}/bin/sonar-scanner \
+                                -Dsonar.projectKey=${PROJECT_KEY} \
+                                -Dsonar.sources=. \
+                                -Dsonar.host.url=${SONARQUBE_URL} \
+                                -Dsonar.lang.patterns.c++=**/*.cxx,**/*.cpp,**/*.cc,**/*.c,**/*.hxx,**/*.hpp,**/*.hh,**/*.h \
+                                -Dsonar.lang.patterns.docker=**/Dockerfile \
+                                -Dsonar.lang.patterns.dockerfile= \
+                                -Dsonar.token=$SONARQUBE_TOKEN
+                            """
+                        }
                     }
                 }
             }
-        }
-        
+
         stage('Login to ECR') {
             steps {
                 script {
