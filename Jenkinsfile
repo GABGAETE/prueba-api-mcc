@@ -19,28 +19,7 @@ pipeline {
 
     stages {
 
-         stage('SonarQube Analysis') {
-            steps {
-                withCredentials([string(credentialsId: 'SonarQube', variable: 'SONARQUBE_TOKEN')]) {
-                    script {
-                        withSonarQubeEnv('SonarQube') { 
-                            def scannerHome = tool 'sonar-scanner' 
-                            sh 'mvn clean compile'
-                            sh """
-                            ${scannerHome}/bin/sonar-scanner \
-                                -Dsonar.projectKey=${PROJECT_KEY} \
-                                -Dsonar.sources=. \
-                                -Dsonar.host.url=${SONARQUBE_URL} \
-                                -Dsonar.lang.patterns.c++=**/*.cxx,**/*.cpp,**/*.cc,**/*.c,**/*.hxx,**/*.hpp,**/*.hh,**/*.h \
-                                -Dsonar.lang.patterns.docker=**/Dockerfile \
-                                -Dsonar.lang.patterns.dockerfile= \
-                                -Dsonar.token=$SONARQUBE_TOKEN
-                            """
-                        }
-                    }
-                }
-            }
-        }
+
         stage('Login to ECR') {
             steps {
                 script {
