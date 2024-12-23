@@ -13,9 +13,29 @@ pipeline {
         REPOSITORIO_ECR = '992382804587.dkr.ecr.us-east-1.amazonaws.com/api-multiprestador:latest'
         TASK_REVISION = '' // Aquí inicializamos la variable
         DOCKER_LOGIN = '' // Aquí inicializamos la variable
+        SONARQUBE_URL = 'http://sonarq.fonasa.cl:9000/' // Reemplaza con la URL de tu instancia de SonarQube
+        SONARQUBE_TOKEN = credentials('sonar-token') // Token seguro almacenado en Jenkins
+        PROJECT_KEY = 'api-multiprestador' // Clave del proyecto en SonarQube
     }
 
     stages {
+
+         stage('SonarQube Analysis') {
+            steps {
+                script {
+                    withSonarQubeEnv('SonarQube') { // Reemplaza 'SonarQube' con el nombre configurado en Jenkins
+                        sh """
+                        sonar-scanner \
+                            -Dsonar.projectKey=${PROJECT_KEY} \
+                            -Dsonar.sources=. \
+                            -Dsonar.host.url=${SONARQUBE_URL} \
+                            -Dsonar.login=${SONARQUBE_TOKEN}
+                        """
+                    }
+                }
+            }
+        }
+        
         stage('Login to ECR') {
             steps {
                 script {
