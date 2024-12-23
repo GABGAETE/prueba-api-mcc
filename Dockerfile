@@ -17,6 +17,7 @@ FROM openjdk:18.0-slim
 
 # Establecer la zona horaria
 ENV TZ=America/Santiago
+ENV SPRING_PROFILES_ACTIVE=PRDAWS
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
 # Copiar el archivo .jar desde la fase de compilación
