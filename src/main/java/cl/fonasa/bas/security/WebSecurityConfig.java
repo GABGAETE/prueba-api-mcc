@@ -20,7 +20,8 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
 	@Value("${cl.fonasa.token.key}")
 	private String tokenKeyConstante;
-
+	
+	/*
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
 		http.csrf().disable()
@@ -34,4 +35,43 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 	public void configure(WebSecurity web) throws Exception {
 		web.ignoring().antMatchers("/public/**", "/error", "/health-check", "/actuator/**", "/api-docs", ConstantesAuth.API_TOKEN, "/recurso/credencial/**");
 	}
+	*/
+	
+	@Override
+	protected void configure(HttpSecurity http) throws Exception {
+	    http.csrf().disable()
+	        .addFilterAfter(new OAuthAuthorizationFilter(tokenKeyConstante),
+	                        UsernamePasswordAuthenticationFilter.class)
+	        .authorizeRequests()
+	            .antMatchers(
+	                HttpMethod.POST, Constantes.API_TOKEN,
+	                "/v2/api-docs",
+	                "/swagger-resources/**",
+	                "/swagger-ui/**",
+	                "/swagger-ui.html",
+	                "/webjars/**"
+	            ).permitAll()
+	        .anyRequest()
+	            .authenticated();
+	}
+	
+	@Override
+	public void configure(WebSecurity web) throws Exception {
+	    web.ignoring().antMatchers(
+	        "/public/**",
+	        "/error",
+	        "/health-check",
+	        "/actuator/**",
+	        "/api-docs",
+	        "/v2/api-docs",
+	        "/swagger-resources/**",
+	        "/swagger-ui/**",
+	        "/swagger-ui.html",
+	        "/webjars/**",
+	        ConstantesAuth.API_TOKEN,
+	        "/recurso/credencial/**"
+	    );
+	}	
+	
+	
 }
