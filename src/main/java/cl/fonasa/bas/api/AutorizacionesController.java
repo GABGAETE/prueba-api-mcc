@@ -1,9 +1,12 @@
 package cl.fonasa.bas.api;
 
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -13,12 +16,19 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import cl.fonasa.jpa.entities.ArancelVigenteEntity;
 import cl.fonasa.jpa.entities.AutorizacionEntity;
+import cl.fonasa.jpa.entities.EncuentroEntity;
 import cl.fonasa.jpa.repositories.ArancelVigenteRepository;
 import cl.fonasa.jpa.repositories.AutorizacionRepository;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+
 
 @RestController
 @RequestMapping(value = { "/public/autorizaciones" }, produces = { "application/json" })
@@ -65,6 +75,36 @@ public class AutorizacionesController {
 	@PostMapping({ "/autorizaciones" })
 	public AutorizacionEntity buscarBeneficiarioFull(@RequestBody AutorizacionEntity request) {
 		return autorizacionRepository.save(request);
+	}
+	
+	/*
+	@GetMapping("/autorizaciones/tipo/{tipo}")
+	public ResponseEntity<List<AutorizacionEntity>> findByTipo(
+	        @PathVariable String tipo) {
+
+	    List<AutorizacionEntity> resultados = autorizacionRepository.findByTipo(tipo);
+
+	    if (resultados.isEmpty()) {
+	        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+	    }
+
+	    return new ResponseEntity<>(resultados, HttpStatus.OK);
+	}*/
+	
+	@GetMapping("/autorizaciones/tipo/{tipo}")
+	public ResponseEntity<Page<AutorizacionEntity>> findByTipo(
+	        @PathVariable String tipo,
+	        @RequestParam(defaultValue = "0") int page,
+	        @RequestParam(defaultValue = "10") int size) {
+
+	    Pageable paging = PageRequest.of(page, size);
+	    Page<AutorizacionEntity> resultados = autorizacionRepository.findByTipo(tipo, paging);
+
+	    if (resultados.isEmpty()) {
+	        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+	    }
+
+	    return new ResponseEntity<>(resultados, HttpStatus.OK);
 	}
 
 }
