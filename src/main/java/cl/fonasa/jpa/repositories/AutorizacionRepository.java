@@ -15,7 +15,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
-/*
+
 @Repository
 public interface AutorizacionRepository extends CrudRepository<AutorizacionEntity, String> {
 
@@ -26,13 +26,13 @@ public interface AutorizacionRepository extends CrudRepository<AutorizacionEntit
 	List<AutorizacionEntity> findByTipo(String tipo);
 
 
-}*/
+}
 
-
+/*
 public interface AutorizacionRepository extends JpaRepository<AutorizacionEntity, String> {
     
     @Query("SELECT u FROM AutorizacionEntity u WHERE u.identificador = ?1 and u.tipo=?2")
     Optional<AutorizacionEntity> findByIdentificador(String identificador, String tipo);
 
     Page<AutorizacionEntity> findByTipo(String tipo, Pageable pageable);
-}
+}*/
