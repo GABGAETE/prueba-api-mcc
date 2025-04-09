@@ -76,8 +76,7 @@ public class AutorizacionesController {
 	public AutorizacionEntity buscarBeneficiarioFull(@RequestBody AutorizacionEntity request) {
 		return autorizacionRepository.save(request);
 	}
-	
-	/*
+		
 	@GetMapping("/autorizaciones/tipo/{tipo}")
 	public ResponseEntity<List<AutorizacionEntity>> findByTipo(
 	        @PathVariable String tipo) {
@@ -89,8 +88,9 @@ public class AutorizacionesController {
 	    }
 
 	    return new ResponseEntity<>(resultados, HttpStatus.OK);
-	}*/
+	}
 	
+	/*
 	@GetMapping("/autorizaciones/tipo/{tipo}")
 	public ResponseEntity<Page<AutorizacionEntity>> findByTipo(
 	        @PathVariable String tipo,
@@ -105,6 +105,6 @@ public class AutorizacionesController {
 	    }
 
 	    return new ResponseEntity<>(resultados, HttpStatus.OK);
-	}
+	}*/
 
 }
