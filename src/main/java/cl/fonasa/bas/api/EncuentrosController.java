@@ -92,16 +92,16 @@ public class EncuentrosController {
 	    return new ResponseEntity<>(resultados, HttpStatus.OK);	
 	}*/
 	
-	@GetMapping("/buscar/{rut}/{fecha}")
+	@GetMapping("/buscar/{rutPrestador}/{fechaCreacion}")
 	public ResponseEntity<?> buscarPorPrestadorYFechaPaginado(
-	        @PathVariable String rut,
-	        @PathVariable String fecha,
+	        @PathVariable String rutPrestador,
+	        @PathVariable String fechaCreacion,
 	        @RequestParam(defaultValue = "0") int page,
 	        @RequestParam(defaultValue = "10") int size) {
 
 	    try {
 	        Pageable pageable = PageRequest.of(page, size);
-	        Page<EncuentroEntity> resultados = encuentroRepository.buscarPorPrestadorYFecha(rut, fecha, pageable);
+	        Page<EncuentroEntity> resultados = encuentroRepository.buscarPorPrestadorYFecha(rutPrestador, fechaCreacion, pageable);
 
 	        if (resultados.isEmpty()) {
 	            return ResponseEntity.noContent().build();
