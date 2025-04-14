@@ -47,6 +47,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 	            .antMatchers(
 	                HttpMethod.POST, Constantes.API_TOKEN,
 	                "/v2/api-docs",
+	                "/api/telemedicina/**",
 	                "/swagger-resources/**",
 	                "/swagger-ui/**",
 	                "/swagger-ui.html",
@@ -60,6 +61,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 	public void configure(WebSecurity web) throws Exception {
 	    web.ignoring().antMatchers(
 	        "/public/**",
+	        "/api/telemedicina/**",
 	        "/error",
 	        "/health-check",
 	        "/actuator/**",
