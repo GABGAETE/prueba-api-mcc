@@ -21,6 +21,11 @@ import cl.fonasa.bas.auth.ResponseGenerico;
 import cl.fonasa.jpa.entities.CredencialClienteEntity;
 import cl.fonasa.jpa.repositories.CredencialClienteRepository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.web.bind.annotation.RequestParam;
+
 @RestController
 @RequestMapping({ "/recurso/credencial" })
 public class CredencialesController {
@@ -37,9 +42,18 @@ public class CredencialesController {
 	 * 
 	 * @return
 	 */
+	/*
 	@GetMapping
 	public List<CredencialClienteEntity> buscarTodosLoscredencials() {
 		return (List<CredencialClienteEntity>) repositorio.findAll();
+	}*/
+	
+	@GetMapping
+	public Page<CredencialClienteEntity> buscarTodosLosCredenciales(
+	        @RequestParam(defaultValue = "0") int page,
+	        @RequestParam(defaultValue = "10") int size) {
+	    Pageable pageable = PageRequest.of(page, size);
+	    return repositorio.findAll(pageable);
 	}
 
 	/**
