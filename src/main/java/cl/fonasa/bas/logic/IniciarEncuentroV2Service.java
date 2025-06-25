@@ -50,12 +50,11 @@ public class IniciarEncuentroV2Service {
 		String credencial = "";
 		
 
-		ContactoResponse contacto = beneficiarioService.buscarContacto(request.getRunBeneficiario());
-
+		
 		InicioEncuentoResponse response = new InicioEncuentoResponse();
-
+		
 		UUID uuid = UUID.randomUUID();
-
+		
 		String uuidString = uuid.toString();
 		EncuentroEntity encuentro = new EncuentroEntity();
 		encuentro.setIdentificador(uuidString);
@@ -68,31 +67,35 @@ public class IniciarEncuentroV2Service {
 			encuentro.setCredencialUtilizada("E");
 		}
 		
-		validarDatosDeContacto(contacto, credencial);
-
+		
 		encuentro.setEstado("CREADO");
 		encuentro.setBeneficiario(request.getRunBeneficiario());
-
+		
 		encuentro.setPrestador(request.getRutPrestador());
 		encuentro.setSucursal(request.getCodigoSucursal());
 		encuentro.setUsuario(request.getRutUsuarioAplicacion());
 		encuentro.setTipoEncuentro(request.getTipoEncuentro());
-		encuentro.setEmail(contacto.getEmail());
-		encuentro.setTelefono(contacto.getTelefono());
-
+	
 		
-
+		
+		
 		if (request.getTipoEncuentro() == SIN_VALOR_DEFINIDO) {
 			encuentro.setTipoEncuentro(ENCUENTRO_AMBULATORIO);
 		}
-
+		
 		try {
 			GetNombreSocial datosBeneficiario = beneficiarioService
-					.validarBeneficiarioFonasa(request.getRunBeneficiario());
+			.validarBeneficiarioFonasa(request.getRunBeneficiario());
 			response.setIdEncuentroMedico(uuidString);
 			this.bitacoraService.crearRegistro(encuentro.getIdentificador(), 1, "Beneficiario Válido");
 			encuentro.setTitular(datosBeneficiario.getRutCotizante());
 			encuentro.setTramoIngreso(datosBeneficiario.getGrupoIngreso());
+	
+			ContactoResponse contacto = beneficiarioService.buscarContacto(datosBeneficiario.getRutCotizante());
+			validarDatosDeContacto(contacto, credencial);
+			encuentro.setEmail(contacto.getEmail());
+			encuentro.setTelefono(contacto.getTelefono());
+	
 			this.encuentroRepository.save(encuentro);
 		} catch (ProcesarRequerimientoExcepcion | RegistroNoEncontradoException e) {
 			encuentro.setEstado("NO_ADMITIDO");
