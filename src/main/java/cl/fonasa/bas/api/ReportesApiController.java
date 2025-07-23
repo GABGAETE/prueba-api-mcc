@@ -16,13 +16,13 @@ import cl.fonasa.bas.logic.ValorizaServiceV3;
 import cl.fonasa.bas.logic.ReportesService;
 import cl.fonasa.jpa.dto.ReporteFiltroDTO;
 import cl.fonasa.jpa.dto.ReporteDetalleFiltroDTO;
+import cl.fonasa.jpa.dto.OperadoresPorEstadoFiltroDTO;
+import cl.fonasa.jpa.dto.PrestadoresPorEstadoFiltroDTO;
+import cl.fonasa.jpa.dto.OperadoresPrestadoresPorEstadoFiltroDTO;
+import cl.fonasa.jpa.dto.OperadoresPorEstadoCountFiltroDTO;
 import java.util.List;
 
 
-/**
- * @author Pedro Carrasco
- * @date 17-08-2021
- */
 @RestController
 @RequestMapping(value = { "/api/bas" }, produces = { "application/json" })
 public class ReportesApiController {
@@ -77,6 +77,65 @@ public class ReportesApiController {
             .body(excel);
     }
     
+    @PostMapping("/operadoresPorEstado")
+    public ResponseEntity<List<Object[]>> obtenerOperadoresPorEstado(@RequestBody OperadoresPorEstadoFiltroDTO filtro) {
+        List<Object[]> resultado = reportesService.obtenerOperadoresPorEstado(filtro);
+        return ResponseEntity.ok(resultado);
+    }
+
+    @PostMapping("/operadoresPorEstadoExcel")
+    public ResponseEntity<byte[]> generarOperadoresPorEstadoExcel(@RequestBody OperadoresPorEstadoFiltroDTO filtro) throws Exception {
+        byte[] excel = reportesService.generarOperadoresPorEstadoExcel(filtro);
+        return ResponseEntity.ok()
+            .header("Content-Disposition", "attachment; filename=operadores_estado.xlsx")
+            .header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+            .body(excel);
+    }
+
+    @PostMapping("/prestadoresPorEstado")
+    public ResponseEntity<List<Object[]>> obtenerPrestadoresPorEstado(@RequestBody PrestadoresPorEstadoFiltroDTO filtro) {
+        List<Object[]> resultado = reportesService.obtenerPrestadoresPorEstado(filtro);
+        return ResponseEntity.ok(resultado);
+    }
+
+    @PostMapping("/prestadoresPorEstadoExcel")
+    public ResponseEntity<byte[]> generarPrestadoresPorEstadoExcel(@RequestBody PrestadoresPorEstadoFiltroDTO filtro) throws Exception {
+        byte[] excel = reportesService.generarPrestadoresPorEstadoExcel(filtro);
+        return ResponseEntity.ok()
+            .header("Content-Disposition", "attachment; filename=prestadores_estado.xlsx")
+            .header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+            .body(excel);
+    }
+
+    @PostMapping("/operadoresPrestadoresPorEstado")
+    public ResponseEntity<List<Object[]>> obtenerOperadoresPrestadoresPorEstado(@RequestBody OperadoresPrestadoresPorEstadoFiltroDTO filtro) {
+        List<Object[]> resultado = reportesService.obtenerOperadoresPrestadoresPorEstado(filtro);
+        return ResponseEntity.ok(resultado);
+    }
+
+    @PostMapping("/operadoresPrestadoresPorEstadoExcel")
+    public ResponseEntity<byte[]> generarOperadoresPrestadoresPorEstadoExcel(@RequestBody OperadoresPrestadoresPorEstadoFiltroDTO filtro) throws Exception {
+        byte[] excel = reportesService.generarOperadoresPrestadoresPorEstadoExcel(filtro);
+        return ResponseEntity.ok()
+            .header("Content-Disposition", "attachment; filename=operadores_prestadores_estado.xlsx")
+            .header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+            .body(excel);
+    }
+
+    @PostMapping("/operadoresPorEstadoCount")
+    public ResponseEntity<List<Object[]>> obtenerOperadoresPorEstadoCount(@RequestBody OperadoresPorEstadoCountFiltroDTO filtro) {
+        List<Object[]> resultado = reportesService.obtenerOperadoresPorEstadoCount(filtro);
+        return ResponseEntity.ok(resultado);
+    }
+
+    @PostMapping("/operadoresPorEstadoCountExcel")
+    public ResponseEntity<byte[]> generarOperadoresPorEstadoCountExcel(@RequestBody OperadoresPorEstadoCountFiltroDTO filtro) throws Exception {
+        byte[] excel = reportesService.generarOperadoresPorEstadoCountExcel(filtro);
+        return ResponseEntity.ok()
+            .header("Content-Disposition", "attachment; filename=operadores_estado_count.xlsx")
+            .header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+            .body(excel);
+    }
 
 }
 

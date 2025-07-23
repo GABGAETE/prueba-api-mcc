@@ -48,6 +48,7 @@ import cl.fonasa.bas.logic.ValidarMetadataService;
 import cl.fonasa.bas.logic.ValorizaServiceV3;
 import cl.fonasa.bas.util.Constantes;
 import cl.fonasa.bas.util.RUNHelper;
+import cl.fonasa.jpa.dto.EstadoFolioEncuentroDTO;
 import cl.fonasa.xml.bean.RespuestaCopiaBono;
 
 /**
@@ -392,10 +393,14 @@ public class MetodosApiController {
 		}
 	}
 
+	/*
 	@ResponseStatus(HttpStatus.OK)
 	@RequestMapping(value = "/v2/valorizar", method = RequestMethod.POST)
 	public ResponseEntity<SuperResponse> valorizarEncuentroCMI(@RequestBody ValorizacionRequest request) {
 		try {
+			System.out.println("request.getIdEncuentroMedico() Kar-->"+request.getIdEncuentroMedico());
+
+			
 			aplicarValidaciones((SuperRequest) request, "");
 			autorizacionesService.validarAutorizacionPrestador(request.getRutPrestador(),
 					request.getIdEncuentroMedico(), "Valorizar");
@@ -403,6 +408,53 @@ public class MetodosApiController {
 					request.getIdEncuentroMedico(), "Valorizar");
 			ValorizacionV2Response response = this.valorizaServiceV3.valorizar(request);
 			return ResponseEntity.status(response.getEstadoCodigo()).body(response);
+		} catch (ProcesarRequerimientoExcepcion e) {
+			SuperResponse respuestaErronea = new SuperResponse();
+			respuestaErronea.setEstadoGlosa(e.getLocalizedMessage());
+			respuestaErronea.setEstadoCodigo(HttpStatus.NOT_ACCEPTABLE.value());
+			return ResponseEntity.status(HttpStatus.OK).body(respuestaErronea);
+		} catch (RUNInvalidoException e) {
+			SuperResponse respuestaErronea = new SuperResponse();
+			respuestaErronea.setEstadoGlosa(e.getLocalizedMessage());
+			respuestaErronea.setEstadoCodigo(HttpStatus.CONFLICT.value());
+			return ResponseEntity.status(HttpStatus.OK).body(respuestaErronea);
+		} catch (Exception e) {
+			SuperResponse respuestaErronea = new SuperResponse();
+			respuestaErronea.setEstadoGlosa(e.getLocalizedMessage());
+			respuestaErronea.setEstadoCodigo(HttpStatus.BAD_GATEWAY.value());
+			return ResponseEntity.status(HttpStatus.OK).body(respuestaErronea);
+		}
+	}*/
+
+	@ResponseStatus(HttpStatus.OK)
+	@RequestMapping(value = "/v2/valorizar", method = RequestMethod.POST)
+	public ResponseEntity<SuperResponse> valorizarEncuentroCMI(@RequestBody ValorizacionRequest request) {
+		try {
+			System.out.println("request.getIdEncuentroMedico() Kr-->" + request.getIdEncuentroMedico());
+
+			// Obtener estado y folio antes de valorizar
+			EstadoFolioEncuentroDTO estadoFolio = valorizaServiceV3.obtenerEstadoYFolioEncuentro(request.getIdEncuentroMedico());
+			System.out.println("Estado del folio: " + (estadoFolio != null ? estadoFolio.getEstado() : "null"));
+			System.out.println("Folio del estado: " + (estadoFolio != null ? estadoFolio.getFolio() : "null"));
+			// Solo si existe folio y el estado es DISTINTO de COPAGO_RECEPCIONADO, se valoriza
+			if (estadoFolio != null && estadoFolio.getFolio() != null && "COPAGO_RECEPCIONADO".equals(estadoFolio.getEstado())) {
+				// NO valorizar, retorna error
+				System.out.println("Dentro del if no valoriza mae");
+				SuperResponse respuestaErronea = new SuperResponse();
+				respuestaErronea.setEstadoGlosa("No se puede valorizar: El folio existe y el estado es COPAGO_RECEPCIONADO");
+				respuestaErronea.setEstadoCodigo(HttpStatus.PRECONDITION_FAILED.value());
+				return ResponseEntity.status(HttpStatus.OK).body(respuestaErronea);
+			} else {
+				// SÍ valorizar
+				System.out.println("Dentro del else valoriza an");
+				aplicarValidaciones((SuperRequest) request, "");
+				autorizacionesService.validarAutorizacionPrestador(request.getRutPrestador(),
+						request.getIdEncuentroMedico(), "Valorizar");
+				autorizacionesService.validarAutorizacionPrestacion(request.getPrestaciones().getPrestacion(),
+						request.getIdEncuentroMedico(), "Valorizar");
+				ValorizacionV2Response response = this.valorizaServiceV3.valorizar(request);
+				return ResponseEntity.status(response.getEstadoCodigo()).body(response);
+			}
 		} catch (ProcesarRequerimientoExcepcion e) {
 			SuperResponse respuestaErronea = new SuperResponse();
 			respuestaErronea.setEstadoGlosa(e.getLocalizedMessage());

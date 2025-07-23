@@ -86,4 +86,112 @@ public interface ReportesRepository extends JpaRepository<EncuentroEntity, Strin
         @Param("fechaInicio") String fechaInicio,
         @Param("fechaFin") String fechaFin
     );
+	
+	// QUERY 3: Reporte Nómina Operadores Por Estado
+	@Query(
+        value = "SELECT " +
+                "cr.rut_prestador AS rut_operador, " +
+                "cr.nombre AS nombre_operador, " +
+                "cr.estado AS estado_operador, " +
+                "decode(cr.estado,'BLOQUEADO',cr.updated,'') AS fecha_bloqueo, " +
+                "decode(cr.estado,'ACTIVO',cr.updated,'') AS fecha_autorizado " +
+            "FROM tb_encuentro_medico em, tb_credencial_cliente cr " +
+            "WHERE credencial_utilizada IS NOT NULL " +
+            "AND em.credencial_utilizada = cr.rut_entidad " +
+            "AND cr.rut_prestador = :rutOperador " +
+            "AND to_char(decode(cr.estado,'ACTIVO',cr.updated,''), 'dd/mm/yyyy') >= to_date(:fechaInicio, 'dd/mm/yyyy') " +
+            "AND to_char(decode(cr.estado,'ACTIVO',cr.updated,''), 'dd/mm/yyyy') < add_months(to_date(:fechaFin, 'dd/mm/yyyy'), 1)",
+        nativeQuery = true
+    )
+    List<Object[]> reporteNominaOperadoresPorEstado(
+        @Param("rutOperador") String rutOperador,
+        @Param("fechaInicio") String fechaInicio,
+        @Param("fechaFin") String fechaFin
+    );
+
+    // QUERY 4: Reporte Nómina Prestadores Por Estado
+    @Query(
+        value = "SELECT DISTINCT " +
+                "em.prestador AS rut_prestador, " +
+                "pr.nombre AS nombre_prestador, " +
+                "cr.estado AS estado_operador, " +
+                "decode(cr.estado,'BLOQUEADO',cr.updated,'') AS fecha_bloqueo, " +
+                "decode(cr.estado,'ACTIVO',cr.updated,'') AS fecha_autorizado " +
+            "FROM tb_encuentro_medico em, tb_credencial_cliente cr, tb_prestador pr " +
+            "WHERE credencial_utilizada IS NOT NULL " +
+            "AND em.credencial_utilizada = cr.rut_entidad " +
+            "AND trim(em.prestador) = trim(pr.rut || '-' || pr.dv) " +
+            "AND cr.rut_prestador = :rutOperador " +
+            //"AND em.prestador = :rutPrestador " +
+            "AND (:rutPrestador IS NULL OR em.prestador = :rutPrestador) " +
+            "AND cr.estado = :estado " +
+            "AND to_char(decode(cr.estado,'ACTIVO',cr.updated,''), 'dd/mm/yyyy') >= to_date(:fechaInicio, 'dd/mm/yyyy') " +
+            "AND to_char(decode(cr.estado,'ACTIVO',cr.updated,''), 'dd/mm/yyyy') < add_months(to_date(:fechaFin, 'dd/mm/yyyy'), 1)",
+        nativeQuery = true
+    )
+    List<Object[]> reporteNominaPrestadoresPorEstado(
+        @Param("rutOperador") String rutOperador,
+        @Param("rutPrestador") String rutPrestador,
+        @Param("estado") String estado,
+        @Param("fechaInicio") String fechaInicio,
+        @Param("fechaFin") String fechaFin
+    );
+
+    // QUERY 5: Reporte Nómina Operadores/Prestadores Por Estado
+    @Query(
+        value = "SELECT DISTINCT " +
+                "cr.rut_prestador AS rut_operador, " +
+                "cr.nombre AS nombre_operador, " +
+                "cr.estado AS estado_operador, " +
+                "decode(cr.estado,'BLOQUEADO',cr.updated,'') AS fecha_bloqueo, " +
+                "decode(cr.estado,'ACTIVO',cr.updated,'') AS fecha_autorizado, " +
+                "em.prestador AS rut_prestador, " +
+                "pr.nombre AS nombre_prestador " +
+            "FROM tb_encuentro_medico em, tb_credencial_cliente cr, tb_prestador pr " +
+            "WHERE credencial_utilizada IS NOT NULL " +
+            "AND em.credencial_utilizada = cr.rut_entidad " +
+            "AND trim(em.prestador) = trim(pr.rut || '-' || pr.dv) " +
+            "AND cr.rut_prestador = :rutOperador " +
+            //"AND em.prestador = :rutPrestador " +
+            "AND (:rutPrestador IS NULL OR em.prestador = :rutPrestador) " +
+            "AND cr.estado = :estado " +
+            "AND to_char(decode(cr.estado,'ACTIVO',cr.updated,''), 'dd/mm/yyyy') >= to_date(:fechaInicio, 'dd/mm/yyyy') " +
+            "AND to_char(decode(cr.estado,'ACTIVO',cr.updated,''), 'dd/mm/yyyy') < add_months(to_date(:fechaFin, 'dd/mm/yyyy'), 1)",
+        nativeQuery = true
+    )
+    List<Object[]> reporteNominaOperadoresPrestadoresPorEstado(
+        @Param("rutOperador") String rutOperador,
+        @Param("rutPrestador") String rutPrestador,
+        @Param("estado") String estado,
+        @Param("fechaInicio") String fechaInicio,
+        @Param("fechaFin") String fechaFin
+    );
+
+    // QUERY 6: Reporte Nómina Operadores Por Estado (con count)
+    @Query(
+        value = "SELECT " +
+                "cr.rut_prestador AS rut_operador, " +
+                "cr.nombre AS nombre_operador, " +
+                "cr.estado AS estado_operador, " +
+                "count(distinct em.prestador) AS cantidad_prestadores " +
+            "FROM tb_encuentro_medico em, tb_credencial_cliente cr " +
+            "WHERE credencial_utilizada IS NOT NULL " +
+            "AND em.credencial_utilizada = cr.rut_entidad " +
+            "AND cr.rut_prestador IS NOT NULL " +
+            "AND cr.estado = :estado " +
+            //"AND cr.rut_prestador = :rutOperador " +
+
+            "AND (:rutOperador IS NULL OR cr.rut_prestador = :rutOperador) " +
+
+            "AND to_char(decode(cr.estado,'ACTIVO',cr.updated,''), 'dd/mm/yyyy') >= to_date(:fechaInicio, 'dd/mm/yyyy') " +
+            "AND to_char(decode(cr.estado,'ACTIVO',cr.updated,''), 'dd/mm/yyyy') < add_months(to_date(:fechaFin, 'dd/mm/yyyy'), 1) " +
+            "GROUP BY cr.rut_prestador, cr.nombre, cr.estado",
+        nativeQuery = true
+    )
+    List<Object[]> reporteNominaOperadoresPorEstadoCount(
+        @Param("rutOperador") String rutOperador,
+        @Param("estado") String estado,
+        @Param("fechaInicio") String fechaInicio,
+        @Param("fechaFin") String fechaFin
+    );
 }

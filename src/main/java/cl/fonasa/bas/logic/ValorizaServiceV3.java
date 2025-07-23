@@ -30,6 +30,8 @@ import cl.sonda.multiprestador.wsdl.ClsLstValPrestacionesIntVE;
 import cl.sonda.multiprestador.wsdl.GenBonosIN;
 import cl.sonda.multiprestador.wsdl.VALENCINTOUT;
 
+import cl.fonasa.jpa.dto.EstadoFolioEncuentroDTO;
+
 /**
  * @author pacarrasco
  *
@@ -244,4 +246,15 @@ public class ValorizaServiceV3 {
 		}
 	}
 
+
+	public EstadoFolioEncuentroDTO obtenerEstadoYFolioEncuentro(String idEncuentroMedico) {
+	    Optional<EncuentroEntity> encuentro = encuentroRepository.findById(idEncuentroMedico);
+	    if (encuentro.isPresent()) {
+	        EncuentroEntity entity = encuentro.get();
+	        String estado = entity.getEstado();
+			String folio = entity.getFolioBono() != 0 ? Integer.toString(entity.getFolioBono()) : null;
+	        return new EstadoFolioEncuentroDTO(estado, folio);
+	    }
+	    return null;
+	}
 }
