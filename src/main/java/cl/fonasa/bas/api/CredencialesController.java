@@ -169,4 +169,9 @@ public class CredencialesController {
 		return token;
 	}
 
+	@GetMapping("/rut/{rut}")
+    public CredencialClienteEntity getByRut(@PathVariable String rut) {
+        return repositorio.findByRutEntidad(rut);
+    }
+
 }
