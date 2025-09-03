@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -75,6 +76,29 @@ public class AutorizacionesController {
 	@PostMapping({ "/autorizaciones" })
 	public AutorizacionEntity buscarBeneficiarioFull(@RequestBody AutorizacionEntity request) {
 		return autorizacionRepository.save(request);
+	}
+
+	@PutMapping("/autorizaciones/{id}")
+	public ResponseEntity<AutorizacionEntity> updateAutorizacion(
+			@PathVariable String id,
+			@RequestBody AutorizacionEntity datosActualizados) {
+
+		Optional<AutorizacionEntity> autorizacionOpt = autorizacionRepository.findById(id);
+
+		if (!autorizacionOpt.isPresent()) {
+			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+		}
+
+		AutorizacionEntity autorizacion = autorizacionOpt.get();
+
+		autorizacion.setIdentificador(datosActualizados.getIdentificador());
+		autorizacion.setTipo(datosActualizados.getTipo());
+		autorizacion.setCreacion(datosActualizados.getCreacion());
+		autorizacion.setGlosa(datosActualizados.getGlosa());
+
+
+		autorizacionRepository.save(autorizacion);
+		return new ResponseEntity<>(autorizacion, HttpStatus.OK);
 	}
 		
 	@GetMapping("/autorizaciones/tipo/{tipo}")

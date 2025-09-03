@@ -27,6 +27,9 @@ public class AutorizacionEntity {
 	@Temporal(TemporalType.TIMESTAMP)
 	private Date creacion;
 
+	@Column(name = "glosa")
+	private String glosa;
+
 	public String getAutorizacionId() {
 		return autorizacionId;
 	}
@@ -57,6 +60,14 @@ public class AutorizacionEntity {
 
 	public void setCreacion(Date creacion) {
 		this.creacion = creacion;
+	}
+	
+	public String getGlosa() {
+		return glosa;
+	}
+
+	public void setGlosa(String glosa) {
+		this.glosa = glosa;
 	}
 
 }
