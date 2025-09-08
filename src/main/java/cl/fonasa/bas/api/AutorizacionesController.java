@@ -91,9 +91,9 @@ public class AutorizacionesController {
 
 		AutorizacionEntity autorizacion = autorizacionOpt.get();
 
-		autorizacion.setIdentificador(datosActualizados.getIdentificador());
-		autorizacion.setTipo(datosActualizados.getTipo());
-		autorizacion.setCreacion(datosActualizados.getCreacion());
+		//autorizacion.setIdentificador(datosActualizados.getIdentificador());
+		//autorizacion.setTipo(datosActualizados.getTipo());
+		//autorizacion.setCreacion(datosActualizados.getCreacion());
 		autorizacion.setGlosa(datosActualizados.getGlosa());
 
 
