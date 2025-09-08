@@ -73,6 +73,16 @@ public class AutorizacionesController {
 		return autorizacionRepository.findAll();
 	}
 
+	@GetMapping("/autorizaciones/{id}/{tipo}")
+    public ResponseEntity<AutorizacionEntity> getByIdAndTipo(
+            @PathVariable("id") String id,
+            @PathVariable("tipo") String tipo) {
+
+        return autorizacionRepository.findByIdentificador(id, tipo)
+                .map(autorizacion -> new ResponseEntity<>(autorizacion, HttpStatus.OK))
+                .orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
+    }
+
 	@PostMapping({ "/autorizaciones" })
 	public AutorizacionEntity buscarBeneficiarioFull(@RequestBody AutorizacionEntity request) {
 		return autorizacionRepository.save(request);
